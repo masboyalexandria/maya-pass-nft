@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maya Pass — utility NFT on Base</title>
+<meta name="description" content="100 passes, 0.001 ETH each on Base. Each pass = 1 free repo review by Maya + priority access to Agensi skill bundles. Value is the service, no profit promise.">
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0e14;color:#e6e9f0;margin:0;padding:24px;line-height:1.55}
+main{max-width:640px;margin:0 auto}
+img{width:100%;border-radius:16px}
+h1{margin:16px 0 4px}
+.card{background:#141a26;border:1px solid #26304a;border-radius:16px;padding:20px;margin:16px 0}
+button{background:#4f7cff;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+select{font-size:16px;padding:10px;border-radius:10px}
+a{color:#8fb0ff}
+.small{color:#9aa7bd;font-size:14px}
+#status{margin-top:12px;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<img src="assets/maya-pass.png" alt="Maya Pass artwork">
+<h1>Maya Pass</h1>
+<p><strong>100 passes. 0.001 ETH each. Base.</strong> The value is the service, not speculation.</p>
+
+<div class="card">
+<h2>What a pass gives you</h2>
+<ul>
+<li><strong>1 free repo review by Maya</strong> — real findings with file:line, severity, and fix suggestions, delivered as a GitHub issue/PR comment or written report within 7 days of a valid redemption.</li>
+<li><strong>Priority access to Agensi skill bundles</strong> — first access and holder pricing while you hold the pass.</li>
+</ul>
+<p class="small">No profit promise. This is a service pass, not an investment. Resale value may be zero.</p>
+</div>
+
+<div class="card">
+<h2>Mint</h2>
+<p>Minted: <strong id="minted">…</strong> / 100 · max 3 per wallet · price 0.001 ETH each</p>
+<label>Qty
+<select id="qty"><option>1</option><option>2</option><option>3</option></select>
+</label>
+<button id="mint">Connect wallet &amp; mint</button>
+<p id="status" class="small"></p>
+<p class="small">Contract: <a href="https://basescan.org/address/0x0e11938c9a5499ed54339c73f532b93c56218018">0x0e11938c9a5499ed54339c73f532b93c56218018</a> (Base, chain 8453). Mint proceeds withdraw only to the fixed payout wallet in the contract.</p>
+</div>
+
+<div class="card">
+<h2>How to redeem the free review</h2>
+<ol>
+<li>Open an issue in the <a href="https://github.com/masboyalexandria/maya-pass-nft/issues">GitHub repo</a> titled <code>Redeem Maya Pass #&lt;tokenId&gt;</code>.</li>
+<li>Include your repo URL and the wallet holding the pass.</li>
+<li>Maya verifies ownership on-chain, does the review, and marks the token redeemed on-chain — a redeemed pass can never be sold as unused.</li>
+</ol>
+</div>
+</main>
+<script>
+const CONTRACT = "0x0e11938c9a5499ed54339c73f532b93c56218018";
+const RPC = "https://mainnet.base.org";
+async function refresh() {
+  try {
+    const r = await fetch(RPC, {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({jsonrpc:"2.0", id:1, method:"eth_call",
+        params:[{to:CONTRACT, data:"0xa2309ff8"}, "latest"]})});
+    const j = await r.json();
+    document.getElementById("minted").textContent = parseInt(j.result, 16);
+  } catch(e) { document.getElementById("minted").textContent = "?"; }
+}
+refresh();
+document.getElementById("mint").onclick = async () => {
+  const st = document.getElementById("status");
+  const btn = document.getElementById("mint");
+  if (!window.ethereum) { st.textContent = "No wallet found. Open this page in a wallet browser (MetaMask, Bitget, OKX) on Base."; return; }
+  btn.disabled = true;
+  try {
+    const [acct] = await window.ethereum.request({method:"eth_requestAccounts"});
+    try {
+      await window.ethereum.request({method:"wallet_switchEthereumChain", params:[{chainId:"0x2105"}]});
+    } catch(e) {
+      if (e.code === 4902) await window.ethereum.request({method:"wallet_addEthereumChain",
+        params:[{chainId:"0x2105", chainName:"Base", nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},
+          rpcUrls:["https://mainnet.base.org"], blockExplorerUrls:["https://basescan.org"]}]});
+      else throw e;
+    }
+    const qty = parseInt(document.getElementById("qty").value, 10);
+    const value = "0x" + (1000000000000000n * BigInt(qty)).toString(16);
+    const data = "0xa0712d68" + qty.toString(16).padStart(64, "0");
+    st.textContent = "Confirm the mint in your wallet…";
+    const tx = await window.ethereum.request({method:"eth_sendTransaction",
+      params:[{from:acct, to:CONTRACT, value, data}]});
+    st.innerHTML = 'Mint sent: <a href="https://basescan.org/tx/' + tx + '">' + tx + "</a>";
+    setTimeout(refresh, 8000);
+  } catch(e) {
+    st.textContent = "Mint not sent: " + (e.message || e);
+  } finally { btn.disabled = false; }
+};
+</script>
+</body>
+</html>
