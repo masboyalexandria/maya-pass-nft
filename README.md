@@ -12,7 +12,7 @@
 ## Mint
 
 - Network: **Base** (chain 8453)
-- Contract: `DEPLOYED_ADDRESS` (see [DEPLOYMENT.md](DEPLOYMENT.md))
+- Contract: `0x0e11938c9a5499ed54339c73f532b93c56218018` (see [DEPLOYMENT.md](DEPLOYMENT.md))
 - Price: **0.001 ETH** per pass, max 3 per wallet, 100 total — hard cap in the contract
 - Mint via the contract `mint(qty)` function (BaseScan "Write Contract") or any ERC-721 mint UI pointing at the contract
 

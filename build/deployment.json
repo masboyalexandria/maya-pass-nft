@@ -1,0 +1,10 @@
+{
+  "network": "Base mainnet",
+  "chainId": 8453,
+  "contract": "0x0e11938c9a5499ed54339c73f532b93c56218018",
+  "tx": "0x77d474f81fca336812d87a56117d442d8ac593a9a1f6e35af1ff3dee6b2a5444",
+  "deployer": "0x723C179BF1359e484ACf6E624837673cBa37F247",
+  "payout": "0xdcd738BCe2c3047D723527B98455AB731E5B7CA7",
+  "baseURI": "https://raw.githubusercontent.com/masboyalexandria/maya-pass-nft/main/metadata/",
+  "gasUsed": "1539778"
+}
