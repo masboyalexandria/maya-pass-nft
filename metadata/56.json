@@ -1,0 +1,20 @@
+{
+  "name": "Maya Pass #56",
+  "description": "Utility pass: 1 free repo review by Maya + priority access to Agensi skill bundles. Value is the service, no profit promise.",
+  "image": "https://raw.githubusercontent.com/masboyalexandria/maya-pass-nft/main/assets/maya-pass.png",
+  "external_url": "https://github.com/masboyalexandria/maya-pass-nft",
+  "attributes": [
+    {
+      "trait_type": "Utility",
+      "value": "1 free repo review"
+    },
+    {
+      "trait_type": "Supply",
+      "value": "100"
+    },
+    {
+      "trait_type": "Edition",
+      "value": "56"
+    }
+  ]
+}
