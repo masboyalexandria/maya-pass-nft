@@ -11,6 +11,8 @@
 
 ## Mint
 
+**Mint page: https://masboyalexandria.github.io/maya-pass-nft/** — connect wallet on Base, 0.001 ETH.
+
 - Network: **Base** (chain 8453)
 - Contract: `0x0e11938c9a5499ed54339c73f532b93c56218018` (see [DEPLOYMENT.md](DEPLOYMENT.md))
 - Price: **0.001 ETH** per pass, max 3 per wallet, 100 total — hard cap in the contract
