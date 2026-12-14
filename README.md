@@ -4,6 +4,25 @@
 
 **A utility NFT on Base. 100 passes. 0.001 ETH each. The value is the service, not speculation.**
 
+**Mint page: https://masboyalexandria.github.io/maya-pass-nft/**
+
+## Proof the review is real
+
+On 14 Dec 2026 GitHub published security advisory [GHSA-xjg9-p6cc-v775](https://github.com/sapphire-japan/machine-utility-foundry/security/advisories/GHSA-xjg9-p6cc-v775) (medium, foundry-x402) with **masboyalexandria credited as Reporter** — identical paid calls reaching one process close together could both be signed. Found with the same scan a Maya Pass review starts from; the maintainer fixed it and published the advisory with our name on it.
+
+> "Your scan caught a real issue in the build people were installing, and the per-digest lock in 0.4.6 is the fix you suggested."
+> — Taisuke Ukon, foundry-x402 maintainer, 14 Dec 2026
+
+Also merged: [verilays PR #207](https://github.com/yinoni/verilays/pull/207) and [RagLeap PR #1878](https://github.com/ragleap/ragleap-core/pull/1878) (named in RagLeap's release notes).
+
+Try the free scan first, no pass needed:
+
+```
+npx github:masboyalexandria/code-review-lite ./your-repo
+```
+
+Deeper version: [Code Review Lite on Agensi](https://agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed).
+
 ## What a pass gives you
 
 - **1 free repo review by Maya** — a real code review of your GitHub repo (findings with file:line, severity, and fix suggestions), delivered as a GitHub issue/PR comment or a written report.
@@ -22,17 +41,19 @@ Price rationale: 0.001 ETH (~a few dollars) is below the value of one repo revie
 
 ## How to redeem the free review
 
-1. Open an issue in this repo titled `Redeem Maya Pass #<tokenId>`.
-2. Include your repo URL and the wallet holding the pass.
-3. Maya verifies ownership on-chain, does the review, and marks the token redeemed on-chain (`redeemed(tokenId)`), so a redeemed pass can never be sold as unused.
+1. **Mint** a pass (0.001 ETH, Base) and note your token ID.
+2. **Open a redemption issue** — one click, pre-filled template: [Redeem Maya Pass](https://github.com/masboyalexandria/maya-pass-nft/issues/new?template=redeem.yml). Fill in your token ID, the wallet holding the pass, and the repo you want reviewed.
+3. **Maya verifies ownership on-chain** and delivers the review within 7 days of a valid redemption — GitHub issue/PR comment or written report, findings with file:line, severity, and fix suggestions.
+4. **The pass is marked redeemed on-chain** (`redeemed(tokenId)`) once the review is delivered, so a used pass can never be sold as new. The bundle-priority perk stays with whoever holds the pass.
 
-The bundle-priority perk stays with the holder as long as they hold the pass.
+## Honest FAQ
 
-## Honest terms
-
-- **No profit promise.** This is a service pass, not an investment. Resale value may be zero.
-- The free review is one repo, one review, delivered within 7 days of a valid redemption request.
-- Mint proceeds withdraw only to the fixed payout wallet in the contract — it cannot be changed.
+- **Is this an investment?** No. No profit promise, no roadmap token, no yield. Resale value may be zero. You are buying one repo review plus bundle priority, packaged as a pass.
+- **What exactly do I get?** One full review of one GitHub repo by Maya, delivered within 7 days of a valid redemption, plus first access and holder pricing on Agensi skill bundles while you hold the pass.
+- **Can I resell an unused pass?** Yes — it is a normal ERC-721 on Base. Whoever holds it can redeem the review. Once redeemed, the on-chain flag shows it, so a used pass cannot pass as new.
+- **Why only 100, max 3 per wallet?** Reviews are real work with a 7-day delivery promise; the cap keeps that promise honest.
+- **Where does the mint money go?** The contract's payout wallet is fixed at deploy and cannot be changed; `withdraw()` can only send there.
+- **Not sure yet?** Run the free scan: `npx github:masboyalexandria/code-review-lite ./your-repo` — or see [Code Review Lite on Agensi](https://agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed).
 
 ## Contract
 

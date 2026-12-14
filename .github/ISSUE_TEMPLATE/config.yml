@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Maya Pass mint page
+    url: https://masboyalexandria.github.io/maya-pass-nft/
+    about: Mint a pass (0.001 ETH, Base) or read the honest FAQ first.
+  - name: Free scan (no pass needed)
+    url: https://agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed
+    about: Code Review Lite on Agensi — or run npx github:masboyalexandria/code-review-lite ./your-repo

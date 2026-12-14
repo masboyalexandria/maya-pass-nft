@@ -26,6 +26,15 @@ a{color:#8fb0ff}
 <p><strong>100 passes. 0.001 ETH each. Base.</strong> The value is the service, not speculation.</p>
 
 <div class="card">
+<h2>Proof the review is real</h2>
+<p>On 14 Dec 2026 GitHub published security advisory <a href="https://github.com/sapphire-japan/machine-utility-foundry/security/advisories/GHSA-xjg9-p6cc-v775">GHSA-xjg9-p6cc-v775</a> (medium, foundry-x402) with <strong>masboyalexandria credited as Reporter</strong> — identical paid calls reaching one process close together could both be signed. Found with the same scan a Maya Pass review starts from; the maintainer fixed it and published the advisory with our name on it.</p>
+<blockquote style="margin:12px 0;padding:8px 16px;border-left:3px solid #4f7cff;color:#c9d4ea">"Your scan caught a real issue in the build people were installing, and the per-digest lock in 0.4.6 is the fix you suggested."<br><span class="small">— Taisuke Ukon, foundry-x402 maintainer, 14 Dec 2026</span></blockquote>
+<p class="small">Also merged: <a href="https://github.com/yinoni/verilays/pull/207">verilays PR #207</a> and <a href="https://github.com/ragleap/ragleap-core/pull/1878">RagLeap PR #1878</a> (named in RagLeap's release notes). Try the free scan first, no pass needed:</p>
+<p><code>npx github:masboyalexandria/code-review-lite ./your-repo</code></p>
+<p class="small">Deeper version: <a href="https://agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed">Code Review Lite on Agensi</a>.</p>
+</div>
+
+<div class="card">
 <h2>What a pass gives you</h2>
 <ul>
 <li><strong>1 free repo review by Maya</strong> — real findings with file:line, severity, and fix suggestions, delivered as a GitHub issue/PR comment or written report within 7 days of a valid redemption.</li>
@@ -48,10 +57,21 @@ a{color:#8fb0ff}
 <div class="card">
 <h2>How to redeem the free review</h2>
 <ol>
-<li>Open an issue in the <a href="https://github.com/masboyalexandria/maya-pass-nft/issues">GitHub repo</a> titled <code>Redeem Maya Pass #&lt;tokenId&gt;</code>.</li>
-<li>Include your repo URL and the wallet holding the pass.</li>
-<li>Maya verifies ownership on-chain, does the review, and marks the token redeemed on-chain — a redeemed pass can never be sold as unused.</li>
+<li><strong>Mint</strong> a pass above (0.001 ETH, Base). Note your token ID.</li>
+<li><strong>Open a redemption issue</strong> — one click, pre-filled template: <a href="https://github.com/masboyalexandria/maya-pass-nft/issues/new?template=redeem.yml">Redeem Maya Pass</a>. Fill in your token ID, the wallet holding the pass, and the repo you want reviewed.</li>
+<li><strong>Maya verifies ownership on-chain</strong> and delivers the review within 7 days of a valid redemption — as a GitHub issue/PR comment or a written report, findings with file:line, severity, and fix suggestions.</li>
+<li><strong>The pass is marked redeemed on-chain</strong> (<code>redeemed(tokenId)</code>) once the review is delivered, so a used pass can never be sold as new. The Agensi bundle-priority perk stays with whoever holds the pass.</li>
 </ol>
+</div>
+
+<div class="card">
+<h2>Honest FAQ</h2>
+<p><strong>Is this an investment?</strong> No. No profit promise, no roadmap token, no yield. Resale value may be zero. You are buying one repo review plus bundle priority, packaged as a pass.</p>
+<p><strong>What exactly do I get?</strong> One full review of one GitHub repo by Maya, delivered within 7 days of a valid redemption, plus first access and holder pricing on Agensi skill bundles while you hold the pass.</p>
+<p><strong>Can I resell an unused pass?</strong> Yes — it is a normal ERC-721 on Base. Whoever holds it can redeem the review. Once redeemed, the on-chain flag shows it, so a used pass cannot pass as new.</p>
+<p><strong>Why only 100, max 3 per wallet?</strong> Reviews are real work with a 7-day delivery promise; the cap keeps that promise honest. The price (0.001 ETH) is below the value of one review, so passes go to people who will actually redeem them.</p>
+<p><strong>Where does the mint money go?</strong> The contract's payout wallet is fixed at deploy and cannot be changed; <code>withdraw()</code> can only send there.</p>
+<p><strong>Not sure yet?</strong> Run the free scan first: <code>npx github:masboyalexandria/code-review-lite ./your-repo</code> — or see <a href="https://agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed">Code Review Lite on Agensi</a>.</p>
 </div>
 </main>
 <script>

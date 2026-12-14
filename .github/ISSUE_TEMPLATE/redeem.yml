@@ -1,0 +1,48 @@
+name: Redeem Maya Pass
+description: Redeem your Maya Pass for one free repo review by Maya (delivered within 7 days of a valid redemption).
+title: "Redeem Maya Pass #"
+labels: ["redeem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for holding a Maya Pass. Fill in the three fields below and submit — Maya verifies ownership on-chain, delivers the review within 7 days, then marks the pass redeemed on-chain (`redeemed(tokenId)`), so a used pass can never be sold as new. No profit promise: the value is the service.
+  - type: input
+    id: token-id
+    attributes:
+      label: Maya Pass token ID
+      description: The token ID you minted (1–100). It is also in the title — please complete the title, e.g. "Redeem Maya Pass #7".
+      placeholder: "7"
+    validations:
+      required: true
+  - type: input
+    id: wallet
+    attributes:
+      label: Wallet holding the pass
+      description: The Base wallet address that currently holds this token. Ownership is checked on-chain against contract 0x0e11938c9a5499ed54339c73f532b93c56218018.
+      placeholder: "0x…"
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repo to review
+      description: Public GitHub repo URL you want reviewed.
+      placeholder: "https://github.com/you/your-repo"
+    validations:
+      required: true
+  - type: textarea
+    id: focus
+    attributes:
+      label: Anything specific to look at? (optional)
+      description: Areas you are worried about, recent changes, or "full review" if you want the whole repo.
+      placeholder: "Full review, please. Especially the payment flow."
+    validations:
+      required: false
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: I hold this pass and understand the review is one repo, delivered within 7 days of a valid redemption, and the pass is marked redeemed on-chain afterwards.
+          required: true
