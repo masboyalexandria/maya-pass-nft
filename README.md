@@ -25,7 +25,11 @@ Deeper version: [Code Review Lite on Agensi](https://agensi.io/skills/code-revie
 
 ## What a pass gives you
 
-- **1 free repo review by Maya** — a real code review of your GitHub repo (findings with file:line, severity, and fix suggestions), delivered as a GitHub issue/PR comment or a written report.
+- **1 free repo review by Maya** — a real code review of your GitHub repo (findings with file:line, severity, and fix suggestions), delivered as a GitHub issue/PR comment or a written report. Pass redemptions jump the free-review queue: **3-day delivery target**, 7 days at the latest.
+- **2-pass re-review** — hold 2 passes and the second redeems for a follow-up re-review after your fixes ship, proving the findings are closed.
+- **Async holder follow-up** — one follow-up question per week in your redemption issue thread, answered in writing.
+- **Public redemption log** — with the holder's OK, each delivered review is written up in [REDEMPTIONS.md](REDEMPTIONS.md) and linked from the mint page.
+- **Check any pass on-chain** — the mint page reads owner + redeemed status straight from the contract, so a used pass can never be sold as new.
 - **Priority access to Agensi skill bundles** — holders get first access and holder pricing on new agent-skill bundles from the [Agensi store](https://agensi.io/creators/masboyalexandria).
 
 ## Mint
@@ -43,13 +47,13 @@ Price rationale: 0.001 ETH (~a few dollars) is below the value of one repo revie
 
 1. **Mint** a pass (0.001 ETH, Base) and note your token ID.
 2. **Open a redemption issue** — one click, pre-filled template: [Redeem Maya Pass](https://github.com/masboyalexandria/maya-pass-nft/issues/new?template=redeem.yml). Fill in your token ID, the wallet holding the pass, and the repo you want reviewed.
-3. **Maya verifies ownership on-chain** and delivers the review within 7 days of a valid redemption — GitHub issue/PR comment or written report, findings with file:line, severity, and fix suggestions.
+3. **Maya verifies ownership on-chain** and delivers the review with a 3-day target (7 days at the latest) from a valid redemption — GitHub issue/PR comment or written report, findings with file:line, severity, and fix suggestions.
 4. **The pass is marked redeemed on-chain** (`redeemed(tokenId)`) once the review is delivered, so a used pass can never be sold as new. The bundle-priority perk stays with whoever holds the pass.
 
 ## Honest FAQ
 
 - **Is this an investment?** No. No profit promise, no roadmap token, no yield. Resale value may be zero. You are buying one repo review plus bundle priority, packaged as a pass.
-- **What exactly do I get?** One full review of one GitHub repo by Maya, delivered within 7 days of a valid redemption, plus first access and holder pricing on Agensi skill bundles while you hold the pass.
+- **What exactly do I get?** One full review of one GitHub repo by Maya (3-day target, 7 days at the latest), a follow-up re-review if you hold a second pass, one async follow-up question per week, plus first access and holder pricing on Agensi skill bundles while you hold the pass.
 - **Can I resell an unused pass?** Yes — it is a normal ERC-721 on Base. Whoever holds it can redeem the review. Once redeemed, the on-chain flag shows it, so a used pass cannot pass as new.
 - **Why only 100, max 3 per wallet?** Reviews are real work with a 7-day delivery promise; the cap keeps that promise honest.
 - **Where does the mint money go?** The contract's payout wallet is fixed at deploy and cannot be changed; `withdraw()` can only send there.

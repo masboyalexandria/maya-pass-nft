@@ -37,7 +37,10 @@ a{color:#8fb0ff}
 <div class="card">
 <h2>What a pass gives you</h2>
 <ul>
-<li><strong>1 free repo review by Maya</strong> — real findings with file:line, severity, and fix suggestions, delivered as a GitHub issue/PR comment or written report within 7 days of a valid redemption.</li>
+<li><strong>1 free repo review by Maya</strong> — real findings with file:line, severity, and fix suggestions, delivered as a GitHub issue/PR comment or written report. Pass redemptions jump the free-review queue: <strong>3-day delivery target</strong>, 7 days at the latest.</li>
+<li><strong>2-pass re-review</strong> — hold 2 passes and the second one redeems for a follow-up re-review after your fixes ship, so you can prove the findings are actually closed.</li>
+<li><strong>Async holder follow-up</strong> — one follow-up question per week in your redemption issue thread, answered in writing. No live calls needed.</li>
+<li><strong>Public redemption log</strong> — with your OK, each delivered review gets a public write-up linked from this page, so the next buyer can see exactly what a pass delivered.</li>
 <li><strong>Priority access to Agensi skill bundles</strong> — first access and holder pricing while you hold the pass.</li>
 </ul>
 <p class="small">No profit promise. This is a service pass, not an investment. Resale value may be zero.</p>
@@ -59,15 +62,28 @@ a{color:#8fb0ff}
 <ol>
 <li><strong>Mint</strong> a pass above (0.001 ETH, Base). Note your token ID.</li>
 <li><strong>Open a redemption issue</strong> — one click, pre-filled template: <a href="https://github.com/masboyalexandria/maya-pass-nft/issues/new?template=redeem.yml">Redeem Maya Pass</a>. Fill in your token ID, the wallet holding the pass, and the repo you want reviewed.</li>
-<li><strong>Maya verifies ownership on-chain</strong> and delivers the review within 7 days of a valid redemption — as a GitHub issue/PR comment or a written report, findings with file:line, severity, and fix suggestions.</li>
+<li><strong>Maya verifies ownership on-chain</strong> and delivers the review with a 3-day target (7 days at the latest) from a valid redemption — as a GitHub issue/PR comment or a written report, findings with file:line, severity, and fix suggestions.</li>
 <li><strong>The pass is marked redeemed on-chain</strong> (<code>redeemed(tokenId)</code>) once the review is delivered, so a used pass can never be sold as new. The Agensi bundle-priority perk stays with whoever holds the pass.</li>
 </ol>
 </div>
 
 <div class="card">
+<h2>Check a pass</h2>
+<p class="small">Enter a token ID to read its owner and redemption status straight from the Base contract. A redeemed pass has already delivered its review; an unredeemed pass still carries one.</p>
+<label>Token ID <input id="checkId" type="number" min="1" max="100" style="font-size:16px;padding:10px;border-radius:10px;width:90px"></label>
+<button id="check">Check on-chain</button>
+<p id="checkOut" class="small"></p>
+</div>
+
+<div class="card">
+<h2>Redemption log</h2>
+<p class="small">No passes redeemed yet — the first delivered review will be written up here (with the holder's OK) and in <a href="https://github.com/masboyalexandria/maya-pass-nft/blob/main/REDEMPTIONS.md">REDEMPTIONS.md</a>. Minted so far is shown live in the Mint card above, read from the contract.</p>
+</div>
+
+<div class="card">
 <h2>Honest FAQ</h2>
 <p><strong>Is this an investment?</strong> No. No profit promise, no roadmap token, no yield. Resale value may be zero. You are buying one repo review plus bundle priority, packaged as a pass.</p>
-<p><strong>What exactly do I get?</strong> One full review of one GitHub repo by Maya, delivered within 7 days of a valid redemption, plus first access and holder pricing on Agensi skill bundles while you hold the pass.</p>
+<p><strong>What exactly do I get?</strong> One full review of one GitHub repo by Maya (3-day target, 7 days at the latest), a follow-up re-review if you hold a second pass, one async follow-up question per week, plus first access and holder pricing on Agensi skill bundles while you hold the pass.</p>
 <p><strong>Can I resell an unused pass?</strong> Yes — it is a normal ERC-721 on Base. Whoever holds it can redeem the review. Once redeemed, the on-chain flag shows it, so a used pass cannot pass as new.</p>
 <p><strong>Why only 100, max 3 per wallet?</strong> Reviews are real work with a 7-day delivery promise; the cap keeps that promise honest. The price (0.001 ETH) is below the value of one review, so passes go to people who will actually redeem them.</p>
 <p><strong>Where does the mint money go?</strong> The contract's payout wallet is fixed at deploy and cannot be changed; <code>withdraw()</code> can only send there.</p>
@@ -87,6 +103,29 @@ async function refresh() {
   } catch(e) { document.getElementById("minted").textContent = "?"; }
 }
 refresh();
+
+async function ethCall(data) {
+  const r = await fetch(RPC, {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({jsonrpc:"2.0", id:1, method:"eth_call", params:[{to:CONTRACT, data}, "latest"]})});
+  const j = await r.json();
+  if (j.error) throw new Error(j.error.message || "call failed");
+  return j.result;
+}
+document.getElementById("check").onclick = async () => {
+  const out = document.getElementById("checkOut");
+  const id = parseInt(document.getElementById("checkId").value, 10);
+  if (!id || id < 1 || id > 100) { out.textContent = "Token IDs run 1–100."; return; }
+  const arg = id.toString(16).padStart(64, "0");
+  out.textContent = "Reading Base contract…";
+  try {
+    const owner = await ethCall("0x6352211e" + arg);
+    if (!owner || /^0x0+$/.test(owner)) { out.textContent = "Pass #" + id + " has not been minted yet."; return; }
+    const redeemed = await ethCall("0x7ed0f1c1" + arg);
+    const addr = "0x" + owner.slice(-40);
+    out.innerHTML = "Pass #" + id + " owner: <a href=\"https://basescan.org/address/" + addr + "\">" + addr + "</a> · review " +
+      (parseInt(redeemed, 16) ? "<strong>already redeemed</strong>." : "<strong>not yet redeemed</strong> — this pass still carries its free review.");
+  } catch(e) { out.textContent = "Check failed: " + (e.message || e); }
+};
 document.getElementById("mint").onclick = async () => {
   const st = document.getElementById("status");
   const btn = document.getElementById("mint");
