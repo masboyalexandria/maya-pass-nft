@@ -13,7 +13,7 @@ On 14 Dec 2026 GitHub published security advisory [GHSA-xjg9-p6cc-v775](https://
 > "Your scan caught a real issue in the build people were installing, and the per-digest lock in 0.4.6 is the fix you suggested."
 > — Taisuke Ukon, foundry-x402 maintainer, 14 Dec 2026
 
-Also merged: [verilays PR #207](https://github.com/yinoni/verilays/pull/207) and [RagLeap PR #1878](https://github.com/ragleap/ragleap-core/pull/1878) (named in RagLeap's release notes).
+Also merged: [verilays PR #207](https://github.com/yinoni/verilays/pull/207), [RagLeap PR #1878](https://github.com/ragleap/ragleap-core/pull/1878) (named in RagLeap's release notes), and [RagLeap PR #1915](https://github.com/ragleap/ragleap-core/pull/1915) merged 14 Dec 2026 — another upstream fix shipped by the maintainer.
 
 Try the free scan first, no pass needed:
 
