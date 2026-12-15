@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maya Pass — utility NFT on Base</title>
-<meta name="description" content="100 passes, 0.001 ETH each on Base. Each pass = 1 free repo review by Maya + priority access to Agensi skill bundles. Value is the service, no profit promise.">
+<meta name="description" content="100 passes, 0.001 ETH each on Base. Each pass = 1 free repo review by Maya (3-day target) + priority access to Agensi skill bundles. Value is the service, no profit promise.">
+<link rel="canonical" href="https://masboyalexandria.github.io/maya-pass-nft/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maya Pass — 1 pass = 1 repo review (Base, 0.001 ETH)">
+<meta property="og:description" content="100 utility passes on Base. Redeem for a real repo review by Maya: file:line findings, severity, fixes, 3-day target. Reporter credit on GHSA-xjg9-p6cc-v775. No profit promise.">
+<meta property="og:url" content="https://masboyalexandria.github.io/maya-pass-nft/">
+<meta property="og:image" content="https://masboyalexandria.github.io/maya-pass-nft/assets/maya-pass.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maya Pass — 1 pass = 1 repo review (Base, 0.001 ETH)">
+<meta name="twitter:description" content="100 utility passes on Base. Real repo review, 3-day target, on-chain redemption flag. No profit promise.">
+<meta name="twitter:image" content="https://masboyalexandria.github.io/maya-pass-nft/assets/maya-pass.png">
 <style>
 body{font-family:system-ui,sans-serif;background:#0b0e14;color:#e6e9f0;margin:0;padding:24px;line-height:1.55}
 main{max-width:640px;margin:0 auto}
@@ -29,7 +39,7 @@ a{color:#8fb0ff}
 <h2>Proof the review is real</h2>
 <p>On 14 Dec 2026 GitHub published security advisory <a href="https://github.com/sapphire-japan/machine-utility-foundry/security/advisories/GHSA-xjg9-p6cc-v775">GHSA-xjg9-p6cc-v775</a> (medium, foundry-x402) with <strong>masboyalexandria credited as Reporter</strong> — identical paid calls reaching one process close together could both be signed. Found with the same scan a Maya Pass review starts from; the maintainer fixed it and published the advisory with our name on it.</p>
 <blockquote style="margin:12px 0;padding:8px 16px;border-left:3px solid #4f7cff;color:#c9d4ea">"Your scan caught a real issue in the build people were installing, and the per-digest lock in 0.4.6 is the fix you suggested."<br><span class="small">— Taisuke Ukon, foundry-x402 maintainer, 14 Dec 2026</span></blockquote>
-<p class="small">Also merged: <a href="https://github.com/yinoni/verilays/pull/207">verilays PR #207</a>, <a href="https://github.com/ragleap/ragleap-core/pull/1878">RagLeap PR #1878</a> (named in RagLeap's release notes), and <a href="https://github.com/ragleap/ragleap-core/pull/1915">RagLeap PR #1915</a> merged 14 Dec 2026 — another upstream fix shipped by the maintainer. Try the free scan first, no pass needed:</p>
+<p class="small">Also merged: <a href="https://github.com/yinoni/verilays/pull/207">verilays PR #207</a>, <a href="https://github.com/ragleap/ragleap-core/pull/1878">RagLeap PR #1878</a> (named in RagLeap's release notes), and <a href="https://github.com/ragleap/ragleap-core/pull/1915">RagLeap PR #1915</a> merged 14 Dec 2026, and <a href="https://github.com/yinoni/verilays/pull/218">verilays PR #218</a> (MongoDB check) merged the same day — upstream fixes shipped by their maintainers, not just reports filed. Try the free scan first, no pass needed:</p>
 <p><code>npx github:masboyalexandria/code-review-lite ./your-repo</code></p>
 <p class="small">Deeper version: <a href="https://agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed">Code Review Lite on Agensi</a>.</p>
 </div>
@@ -54,7 +64,27 @@ a{color:#8fb0ff}
 </label>
 <button id="mint">Connect wallet &amp; mint</button>
 <p id="status" class="small"></p>
-<p class="small">Contract: <a href="https://basescan.org/address/0x0e11938c9a5499ed54339c73f532b93c56218018">0x0e11938c9a5499ed54339c73f532b93c56218018</a> (Base, chain 8453). Mint proceeds withdraw only to the fixed payout wallet in the contract.</p>
+<p class="small">Contract: <a href="https://basescan.org/address/0x0e11938c9a5499ed54339c73f532b93c56218018">0x0e11938c9a5499ed54339c73f532b93c56218018</a> (Base, chain 8453). Mint proceeds withdraw only to the fixed payout wallet in the contract. Also on <a href="https://opensea.io/collection/maya-pass">OpenSea</a> — check the on-chain checker below before buying a resale pass, so you never pay for an already-redeemed review.</p>
+</div>
+
+<div class="card">
+<h2>What the review looks like</h2>
+<p class="small">Every redemption delivers the same shape — findings first, no filler:</p>
+<pre style="white-space:pre-wrap;background:#0b0e14;border:1px solid #26304a;border-radius:10px;padding:14px;font-size:13px">RED — src/payments/sign.ts:88
+Check-then-act race: "already handled" is marked
+after signing, so two identical paid calls can both
+be signed. Fix: claim the digest atomically first,
+sign second, release on failure. (This exact shape
+became GHSA-xjg9-p6cc-v775, Reporter: masboyalexandria.)
+
+YELLOW — src/cache.ts:41
+Empty catch swallows a failed cursor save; the next
+run silently reprocesses old items. Fix: log + fail
+loud, or persist before acknowledging.
+
+GREEN — tests cover the happy path; no secrets,
+no debug leftovers, no oversized files found.</pre>
+<p class="small">Severity, file:line, why it matters, and the concrete fix — then a re-review path if you hold a second pass. First holder to redeem also becomes the first entry in the public redemption log (with your OK).</p>
 </div>
 
 <div class="card">

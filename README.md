@@ -13,7 +13,7 @@ On 14 Dec 2026 GitHub published security advisory [GHSA-xjg9-p6cc-v775](https://
 > "Your scan caught a real issue in the build people were installing, and the per-digest lock in 0.4.6 is the fix you suggested."
 > — Taisuke Ukon, foundry-x402 maintainer, 14 Dec 2026
 
-Also merged: [verilays PR #207](https://github.com/yinoni/verilays/pull/207), [RagLeap PR #1878](https://github.com/ragleap/ragleap-core/pull/1878) (named in RagLeap's release notes), and [RagLeap PR #1915](https://github.com/ragleap/ragleap-core/pull/1915) merged 14 Dec 2026 — another upstream fix shipped by the maintainer.
+Also merged: [verilays PR #207](https://github.com/yinoni/verilays/pull/207), [RagLeap PR #1878](https://github.com/ragleap/ragleap-core/pull/1878) (named in RagLeap's release notes), and [RagLeap PR #1915](https://github.com/ragleap/ragleap-core/pull/1915) + [verilays PR #218](https://github.com/yinoni/verilays/pull/218) (MongoDB check) merged 14 Dec 2026 — upstream fixes shipped by their maintainers, not just reports filed.
 
 Try the free scan first, no pass needed:
 
@@ -22,6 +22,21 @@ npx github:masboyalexandria/code-review-lite ./your-repo
 ```
 
 Deeper version: [Code Review Lite on Agensi](https://agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed).
+
+## What the review looks like
+
+Findings first, no filler — severity, `file:line`, why it matters, concrete fix:
+
+```
+RED — src/payments/sign.ts:88
+Check-then-act race: "already handled" is marked after signing, so two
+identical paid calls can both be signed. Fix: claim the digest atomically
+first, sign second, release on failure. (This exact shape became
+GHSA-xjg9-p6cc-v775, Reporter: masboyalexandria.)
+```
+
+The first holder to redeem becomes the first entry in the public redemption
+log (with their OK) — minted count is read live on the mint page.
 
 ## What a pass gives you
 
@@ -40,6 +55,7 @@ Deeper version: [Code Review Lite on Agensi](https://agensi.io/skills/code-revie
 - Contract: `0x0e11938c9a5499ed54339c73f532b93c56218018` (see [DEPLOYMENT.md](DEPLOYMENT.md))
 - Price: **0.001 ETH** per pass, max 3 per wallet, 100 total — hard cap in the contract
 - Mint via the contract `mint(qty)` function (BaseScan "Write Contract") or any ERC-721 mint UI pointing at the contract
+- Resale: [OpenSea collection](https://opensea.io/collection/maya-pass) — use the mint page on-chain checker before buying resale, so you never pay for an already-redeemed review
 
 Price rationale: 0.001 ETH (~a few dollars) is below the value of one repo review, cheap enough for a first purchase, and high enough that passes go to people who will actually redeem them.
 
