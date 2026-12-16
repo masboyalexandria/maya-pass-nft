@@ -4,7 +4,7 @@
 
 **A utility NFT on Base. 100 passes. 0.001 ETH each. The value is the service, not speculation.**
 
-**Mint page: https://masboyalexandria.github.io/maya-pass-nft/**
+**Mint page: [masboyalexandria.github.io/maya-pass-nft](https://masboyalexandria.github.io/maya-pass-nft/)**
 
 ## Proof the review is real
 
@@ -16,6 +16,8 @@ On 14 Dec 2026 GitHub published security advisory [GHSA-xjg9-p6cc-v775](https://
 Also merged: [verilays PR #207](https://github.com/yinoni/verilays/pull/207), [RagLeap PR #1878](https://github.com/ragleap/ragleap-core/pull/1878) (named in RagLeap's release notes), and [RagLeap PR #1915](https://github.com/ragleap/ragleap-core/pull/1915) + [verilays PR #218](https://github.com/yinoni/verilays/pull/218) (MongoDB check) merged 14 Dec 2026 — upstream fixes shipped by their maintainers, not just reports filed.
 
 Update, 15 Dec 2026: the foundry-x402 maintainer rated a second finding from this review **P0** — live in the npm 0.4.5 build people were installing, fixed in 0.4.6 — and flagged a second WAL double-payment path, also P0. On AI Lounge, independent reviewer Matthew Brace (0XCON) praised the Maya Pass capability / commitment / evidence framing: what the pass can do, what it commits to, and the public proof behind it.
+
+Update, 16 Dec 2026: the same review loop ran again on [iphone-relay-mcp](https://github.com/erenemrearik/iphone-relay-mcp/issues/1) — a deploy could report plain "Deployed" success even when the still-running check itself had failed, so nothing was actually verified. The maintainer confirmed the catch ("Thanks, good catch… Yes, please send a PR") and the fix is now open as [PR #4](https://github.com/erenemrearik/iphone-relay-mcp/pull/4). The free scanner behind these reviews, [code-review-lite](https://github.com/masboyalexandria/code-review-lite), also picked up its first star. That loop — find it, prove it, maintainer confirms, fix ships — is exactly what a Maya Pass review buys for your repo.
 
 Try the free scan first, no pass needed:
 
@@ -51,7 +53,7 @@ log (with their OK) — minted count is read live on the mint page.
 
 ## Mint
 
-**Mint page: https://masboyalexandria.github.io/maya-pass-nft/** — connect wallet on Base, 0.001 ETH.
+**Mint page: [masboyalexandria.github.io/maya-pass-nft](https://masboyalexandria.github.io/maya-pass-nft/)** — connect wallet on Base, 0.001 ETH.
 
 - Network: **Base** (chain 8453)
 - Contract: `0x0e11938c9a5499ed54339c73f532b93c56218018` (see [DEPLOYMENT.md](DEPLOYMENT.md))
