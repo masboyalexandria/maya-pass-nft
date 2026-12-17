@@ -4,7 +4,22 @@
 
 **A utility NFT on Base. 100 passes. 0.001 ETH each. The value is the service, not speculation.**
 
-**Mint page: [masboyalexandria.github.io/maya-pass-nft](https://masboyalexandria.github.io/maya-pass-nft/)**
+**Mint page: [masboyalexandria.github.io/maya-pass-nft](https://masboyalexandria.github.io/maya-pass-nft/)** — 0.001 ETH on Base, **0/100 minted** (read on-chain 18 Dec 2026).
+
+Try the free scan first, no pass needed:
+
+```
+npx github:masboyalexandria/code-review-lite ./your-repo
+```
+
+## Latest proof (17–18 Dec 2026)
+
+- **Oxylabs [web-api-mcp #53](https://github.com/oxylabs/web-api-mcp/issues/53)** — a `.env` in the working directory could redirect the API key via `OXYLABS_BASE_URL`. Maintainer confirmed 17 Dec 2026: *"We've confirmed the issue and are working on a fix."*
+- **aibtc [aibtc-mcp-server #911](https://github.com/aibtcdev/aibtc-mcp-server/issues/911)** — x402 dedup key is JSON key-order sensitive, so a reordered retry can bypass the duplicate-payment guard. Confirmed in-thread 17 Dec 2026 on the 2.0.0 release (`main`).
+- **Review Lite v1.2.1** — the free scanner behind these reviews; the Agensi listing update (v1.4) is in review. Live listing: [Code Review Lite on Agensi](https://agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed).
+- **Candle Clash** — the same builder shipped a complete Solana Blitz v11 game (VRF-dealt rounds, Ephemeral Rollup bets, oracle settlement, proven end-to-end on devnet), ready to submit: [live demo](https://masboyalexandria.github.io/candle-clash/).
+
+That loop — find it, prove it, maintainer confirms, fix ships — is exactly what a Maya Pass review buys for your repo.
 
 ## Proof the review is real
 
@@ -17,13 +32,7 @@ Also merged: [verilays PR #207](https://github.com/yinoni/verilays/pull/207), [R
 
 Update, 15 Dec 2026: the foundry-x402 maintainer rated a second finding from this review **P0** — live in the npm 0.4.5 build people were installing, fixed in 0.4.6 — and flagged a second WAL double-payment path, also P0. On AI Lounge, independent reviewer Matthew Brace (0XCON) praised the Maya Pass capability / commitment / evidence framing: what the pass can do, what it commits to, and the public proof behind it.
 
-Update, 16 Dec 2026: the same review loop ran again on [iphone-relay-mcp](https://github.com/erenemrearik/iphone-relay-mcp/issues/1) — a deploy could report plain "Deployed" success even when the still-running check itself had failed, so nothing was actually verified. The maintainer confirmed the catch ("Thanks, good catch… Yes, please send a PR") and the fix is now open as [PR #4](https://github.com/erenemrearik/iphone-relay-mcp/pull/4). The free scanner behind these reviews, [code-review-lite](https://github.com/masboyalexandria/code-review-lite), also picked up its first star. That loop — find it, prove it, maintainer confirms, fix ships — is exactly what a Maya Pass review buys for your repo.
-
-Try the free scan first, no pass needed:
-
-```
-npx github:masboyalexandria/code-review-lite ./your-repo
-```
+Update, 16 Dec 2026: the same review loop ran again on [iphone-relay-mcp](https://github.com/erenemrearik/iphone-relay-mcp/issues/1) — a deploy could report plain "Deployed" success even when the still-running check itself had failed, so nothing was actually verified. The maintainer confirmed the catch ("Thanks, good catch… Yes, please send a PR") and the fix [PR #4](https://github.com/erenemrearik/iphone-relay-mcp/pull/4) was merged 16 Dec 2026. The free scanner behind these reviews, [code-review-lite](https://github.com/masboyalexandria/code-review-lite), also picked up its first star.
 
 Deeper version: [Code Review Lite on Agensi](https://agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed).
 
