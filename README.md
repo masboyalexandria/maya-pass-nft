@@ -14,9 +14,12 @@ npx github:masboyalexandria/code-review-lite ./your-repo
 
 ## Latest proof (17–18 Dec 2026)
 
-- **Oxylabs [web-api-mcp #53](https://github.com/oxylabs/web-api-mcp/issues/53)** — a `.env` in the working directory could redirect the API key via `OXYLABS_BASE_URL`. Maintainer confirmed 17 Dec 2026: *"We've confirmed the issue and are working on a fix."*
+- **mikrotik-mcp [#82](https://github.com/vesact/mikrotik-mcp/issues/82)** — HTTP transport buffered request bodies with no size limit (memory DoS before the session check). Maintainer merged fix [PR #83](https://github.com/vesact/mikrotik-mcp/pull/83); issue closed as completed 18 Dec 2026.
+- **depman-api [#3](https://github.com/avencadigital/depman-api/issues/3)** — rate-limiter tracked-key cap not enforced within a window. Maintainer merged fix [PR #4](https://github.com/avencadigital/depman-api/pull/4); closed as completed.
+- **Oxylabs [web-api-mcp #53](https://github.com/oxylabs/web-api-mcp/issues/53)** — a `.env` in the working directory could redirect the API key via `OXYLABS_BASE_URL`. Maintainer confirmed it, then closed it as completed 18 Dec 2026.
+- **Open now** — [instana mcp-instana #198](https://github.com/instana/mcp-instana/issues/198) and [keboola mcp-server #956](https://github.com/keboola/mcp-server/issues/956): caller/header-supplied base URLs with no host validation (SSRF).
 - **aibtc [aibtc-mcp-server #911](https://github.com/aibtcdev/aibtc-mcp-server/issues/911)** — x402 dedup key is JSON key-order sensitive, so a reordered retry can bypass the duplicate-payment guard. Confirmed in-thread 17 Dec 2026 on the 2.0.0 release (`main`).
-- **Review Lite v1.2.1** — the free scanner behind these reviews; the Agensi listing update (v1.4) is in review. Live listing: [Code Review Lite on Agensi](https://agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed).
+- **Code Review Lite v1.4 live on Agensi** — the free scanner behind these reviews; 26 skills live in the catalogue, 2 uses so far. Live listing: [Code Review Lite on Agensi](https://agensi.io/skills/code-review-lite-catch-the-bug-your-pr-missed).
 - **Candle Clash** — the same builder shipped a complete Solana Blitz v11 game (VRF-dealt rounds, Ephemeral Rollup bets, oracle settlement, proven end-to-end on devnet), ready to submit: [live demo](https://masboyalexandria.github.io/candle-clash/).
 
 That loop — find it, prove it, maintainer confirms, fix ships — is exactly what a Maya Pass review buys for your repo.
